@@ -54,6 +54,7 @@ public class PetStore
      */
     public void initAddDuplicateItem(Pet addPet)
     {
+        //no test for this before I added mine
         this.init();
         this.addPetInventoryItem(addPet);
     }
@@ -78,8 +79,10 @@ public class PetStore
      * @throws PetNotFoundSaleException if the pet is not in any store
      */
     public Pet soldPetItem(Pet soldPet) throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
+        //yellow color before adding my own tests
         if (soldPet.getPetStoreId()==0)
         {
+            //there was not a test here for testing throws
             throw new PetNotFoundSaleException("The Pet is not part of the pet store!!");
         }
         else if (soldPet instanceof Dog)
@@ -164,11 +167,13 @@ public class PetStore
                         && (p.getPetStoreId() == soldCat.getPetStoreId())))
                 .collect(Collectors.toList());
 
+        // yellow color with basic test coverage before I added mine
         if (catPets.size()==1)
         {
             return (Cat) catPets.get(0);
         }
         else {
+            // no test for throwing before my tests
             throw new DuplicatePetStoreRecordException ("Duplicate Cat record store id [" + soldCat.getPetStoreId() + "]");
         }
     }
