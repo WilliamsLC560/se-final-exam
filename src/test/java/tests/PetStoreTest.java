@@ -151,4 +151,30 @@ public class PetStoreTest
         assertEquals("The Pet is not part of the pet store!!", exception.getMessage(),
                 "PetNotFoundSaleException was NOT encountered!");
     }
+
+    /**
+     * Tests for {@link PetStore} for the method identifySoldCatFromInventory
+     * for the part where it throws if there are two cats with the same pet store id
+     */
+    @Test
+    @DisplayName("Duplicate Cat Record Exception Test")
+    public void duplicateCatRecordExceptionTest() {
+
+        // we add a cat with id 2, but init() already has a cat with that same id
+        petStore.addPetInventoryItem(new Cat(AnimalType.DOMESTIC, Skin.HAIR, Gender.MALE,
+                Breed.BURMESE, new BigDecimal("65.00"), 2));
+
+        // we sell a cat which also has the id 2
+        Cat sphynx = new Cat(AnimalType.DOMESTIC, Skin.UNKNOWN, Gender.FEMALE,
+                Breed.SPHYNX, new BigDecimal("100.00"), 2);
+
+        // two cats have the same id 2 which means the store can't tell them apart
+        Exception exception = assertThrows(DuplicatePetStoreRecordException.class,
+                () -> petStore.soldPetItem(sphynx));
+
+        // should name the duplicate id
+        assertEquals("Duplicate Cat record store id [2]", exception.getMessage(),
+                "DuplicatePetStoreRecordException was NOT encountered!");
+    }
+
 }
