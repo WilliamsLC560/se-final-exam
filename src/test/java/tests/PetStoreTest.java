@@ -6,6 +6,7 @@ import animals.petstore.pet.attributes.Gender;
 import animals.petstore.pet.attributes.Skin;
 import animals.petstore.pet.types.Cat;
 import animals.petstore.pet.types.Dog;
+import animals.petstore.pet.types.Bird;
 import animals.petstore.store.DuplicatePetStoreRecordException;
 import animals.petstore.store.PetNotFoundSaleException;
 import animals.petstore.store.PetStore;
@@ -176,4 +177,47 @@ public class PetStoreTest
                 "DuplicatePetStoreRecordException was NOT encountered!");
     }
 
+    @Test
+    @DisplayName("Sale of Cardinal Remove Item Test")
+    public void birdSoldTest() throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
+
+        // add a bird to the store
+        Bird cardinal = new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.MALE,
+                Breed.CARDINAL, new BigDecimal("120.00"), 4);
+        petStore.addPetInventoryItem(cardinal);
+
+        // hold the size of the inventory after the sale
+        int inventorySize = petStore.getPetsForSale().size() - 1;
+
+        // sell the bird (or remove it)
+        Bird removedItem = (Bird) petStore.soldPetItem(cardinal);
+
+        // in theory, the inventory should be reduced by one
+        assertEquals(inventorySize, petStore.getPetsForSale().size(), "Expected inventory does not match actual");
+
+        // the bird that was returned should match the one sold
+        assertEquals(cardinal.getPetStoreId(), removedItem.getPetStoreId(), "The bird items are identical");
+    }
+
+    @Test
+    @DisplayName("Duplicate Bird Record Exception Test")
+    public void duplicateBirdRecordExceptionTest() {
+
+        // Two birds with the same id
+        petStore.addPetInventoryItem(new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.MALE,
+                Breed.CARDINAL, new BigDecimal("120.00"), 4));
+        petStore.addPetInventoryItem(new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.FEMALE,
+                Breed.BLUE_JAY, new BigDecimal("150.00"), 4));
+
+        Bird cardinal = new Bird(AnimalType.DOMESTIC, Skin.FEATHERS, Gender.MALE,
+                Breed.CARDINAL, new BigDecimal("120.00"), 4);
+
+        // should throw because of duplicate id
+        Exception exception = assertThrows(DuplicatePetStoreRecordException.class,
+                () -> petStore.soldPetItem(cardinal));
+
+        // message should name the duplicate id
+        assertEquals("Duplicate Bird record store id [4]", exception.getMessage(),
+                "DuplicatePetStoreRecordException was NOT encountered!");
+    }
 }
