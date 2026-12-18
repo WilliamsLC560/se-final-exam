@@ -80,10 +80,8 @@ public class PetStore
      * @throws PetNotFoundSaleException if the pet is not in any store
      */
     public Pet soldPetItem(Pet soldPet) throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
-        //yellow color before adding my own tests
         if (soldPet.getPetStoreId()==0)
         {
-            //there was not a test here for testing throws
             throw new PetNotFoundSaleException("The Pet is not part of the pet store!!");
         }
         else if (soldPet instanceof Dog)
@@ -91,6 +89,10 @@ public class PetStore
             Dog foundDog = this.identifySoldDogFromInventory((Dog) soldPet);
             this.removePetFromInventoryByPetId(PetType.DOG, soldPet.getPetStoreId());
             return foundDog;
+        } else if (soldPet instanceof Bird) {
+            Bird foundBird = this.identifySoldBirdFromInventory((Bird) soldPet);
+            this.removePetFromInventoryByPetId(PetType.BIRD, soldPet.getPetStoreId());
+            return foundBird;
         } else {
             Cat foundCat = this.identifySoldCatFromInventory((Cat) soldPet);
             this.removePetFromInventoryByPetId(PetType.CAT, soldPet.getPetStoreId());
@@ -124,12 +126,17 @@ public class PetStore
                                 && (p.getPetStoreId() != petStoreId)))
                         .collect(Collectors.toList());
                 break;
+            case BIRD:
+                this.petsForSale = this.petsForSale.stream()
+                        .filter(p -> ((p instanceof Bird)
+                                && (p.getPetStoreId() != petStoreId)))
+                        .collect(Collectors.toList());
+                break;
             default: //remove the dog
                 this.petsForSale = this.petsForSale.stream()
                         .filter(p -> ((p instanceof Dog)
                                 && (p.getPetStoreId() != petStoreId)))
                         .collect(Collectors.toList());
-
                 break;
         }
         this.petsForSale.addAll(otherPets);
