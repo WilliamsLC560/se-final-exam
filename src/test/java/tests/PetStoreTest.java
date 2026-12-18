@@ -130,4 +130,25 @@ public class PetStoreTest
         assertTrue(Numbers.isEven(number));
     }
 
+
+    /**
+     * Test for {@link PetStore} specifically the soldPetItem(Pet) method.
+     *
+     * Verifies that selling a pet with petStoreId 0 throws PetNotFoundSaleException.
+     * Pets never added to the store don't have an id which means the sale must be rejected
+     */
+    @Test
+    @DisplayName("Sale of Pet Not In Store Exception Test")
+    public void petNotFoundSaleExceptionTest() {
+
+        // build a pet that is NOT in the store (id = 0)
+        Dog strayDog = new Dog(AnimalType.WILD, Skin.FUR, Gender.MALE, Breed.UNKNOWN);
+
+        // should throw and not return a pet
+        Exception exception = assertThrows(PetNotFoundSaleException.class, () -> petStore.soldPetItem(strayDog));
+
+        // exception message should be this
+        assertEquals("The Pet is not part of the pet store!!", exception.getMessage(),
+                "PetNotFoundSaleException was NOT encountered!");
+    }
 }
