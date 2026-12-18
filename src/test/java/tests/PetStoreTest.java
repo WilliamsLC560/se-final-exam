@@ -133,15 +133,14 @@ public class PetStoreTest
 
     /**
      * Test for {@link PetStore} specifically the soldPetItem(Pet) method.
-     *
-     * Verifies that selling a pet with petStoreId 0 throws PetNotFoundSaleException.
+     * Verifies that selling a pet with no id throws PetNotFoundSaleException.
      * Pets never added to the store don't have an id which means the sale must be rejected
      */
     @Test
     @DisplayName("Sale of Pet Not In Store Exception Test")
     public void petNotFoundSaleExceptionTest() {
 
-        // build a pet that is NOT in the store (id = 0)
+        // build a pet that is NOT in the store (no id)
         Dog strayDog = new Dog(AnimalType.WILD, Skin.FUR, Gender.MALE, Breed.UNKNOWN);
 
         // should throw and not return a pet
